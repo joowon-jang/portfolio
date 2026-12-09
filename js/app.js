@@ -20,24 +20,9 @@
     }
     return `<img class="${className}" src="${escape(new URL(IMAGES[slot], assetBaseURL).href)}" alt="${escape(alt)}" width="${width}" height="${height}" loading="eager" decoding="async">`;
   };
-  const flowCopy = {
-    ko: { title: 'PoC 핵심 흐름', query: '자연어 조회', preparation: 'RAG 데이터 준비', sources: '데이터 · 문서', sourceDetail: 'Jira → PostgreSQL · PDF 등 문서', question: '자연어 질문', model: '로컬 LLM', local: '오픈웨이트 · 로컬 서빙', result: '조회 결과', vector: '벡터화', context: '검색 맥락', stages: ['데이터 준비', '검색 맥락 연결', '질문에서 조회까지'], detail: '기여 내용' },
-    en: { title: 'Core PoC flow', query: 'Natural-language queries', preparation: 'RAG data preparation', sources: 'Data & documents', sourceDetail: 'Jira → PostgreSQL · PDFs & more', question: 'Question', model: 'Local LLM', local: 'Open-weight · locally served', result: 'Query results', vector: 'Vectorization', context: 'Retrieved context', stages: ['Prepare data', 'Retrieve context', 'Question to results'], detail: 'Contributions' },
-    ja: { title: 'PoCの主要フロー', query: '自然言語での照会', preparation: 'RAGデータの準備', sources: 'データ・文書', sourceDetail: 'Jira → PostgreSQL · PDFなどの文書', question: '自然言語の質問', model: 'ローカルLLM', local: 'オープンウェイト・ローカル配信', result: '照会結果', vector: 'ベクトル化', context: '検索コンテキスト', stages: ['データ準備', '検索情報の接続', '質問から照会へ'], detail: '貢献内容' }
-  };
-
-  function axFlow(language) {
-    const words = flowCopy[language];
-    const node = (id, title, detail = '') => `<div class="flow-node" data-flow-node="${id}"><span class="flow-node-title">${escape(title)}</span>${detail ? `<span class="flow-node-detail">${escape(detail)}</span>` : ''}</div>`;
-    return `<figure class="ax-flow" data-ax-flow><figcaption>${escape(words.title)}</figcaption><div class="flow-board"><svg class="flow-connectors" aria-hidden="true"><g data-flow-routes></g></svg><div class="flow-lane"><p class="flow-lane-label">${escape(words.query)}</p><div class="flow-nodes">${node('question', words.question)}${node('model', words.model, words.local)}${node('sql', 'SQL')}${node('result', words.result)}</div></div><div class="flow-context-label">${escape(words.context)}</div><div class="flow-lane"><p class="flow-lane-label">${escape(words.preparation)}</p><div class="flow-nodes flow-preparation">${node('sources', words.sources, words.sourceDetail)}${node('vector', words.vector)}${node('rag', 'RAG')}</div></div></div><ol class="flow-stages">${words.stages.map((stage, index) => `<li><span aria-hidden="true">0${index + 1}</span>${escape(stage)}</li>`).join('')}</ol></figure>`;
-  }
-
-  function contribution(item, copy, language) {
+  function contribution(item, copy) {
     const disclosure = `<span class="disclosure-label"><span class="when-closed">${escape(copy.careerExpand)}</span><span class="when-open">${escape(copy.careerCollapse)}</span><span class="disclosure-icon" aria-hidden="true">+</span></span>`;
     const body = `<div class="contribution-body">${list(item.desc)}</div>`;
-    if (item.featured) {
-      return `<li class="contribution featured"><header class="feature-heading"><h4 class="contribution-title">${escape(item.title)}</h4>${item.summary ? `<p class="contribution-summary">${escape(item.summary)}</p>` : ''}</header>${axFlow(language)}<details class="feature-details"><summary><span class="contribution-heading">${escape(flowCopy[language].detail)}</span>${disclosure}</summary>${body}</details></li>`;
-    }
     return `<li class="contribution"><details><summary><span class="contribution-date">${item.date ? `<time datetime="${escape(item.date.replace('.', '-'))}">${escape(item.date)}</time>` : ''}</span><span class="contribution-heading"><span class="contribution-title">${escape(item.title)}</span>${item.summary ? `<span class="contribution-summary">${escape(item.summary)}</span>` : ''}${item.outcome ? `<span class="contribution-outcome"><span>${escape(copy.careerOutcome)}</span>${escape(item.outcome)}</span>` : ''}</span>${disclosure}</summary>${body}</details></li>`;
   }
 
@@ -56,7 +41,7 @@
     if (!Object.hasOwn(languages, language)) language = 'ko';
     const tr = I18N[language];
     const copy = UI_COPY[language];
-    const careers = tr.careers.map(career => `<article class="company"><header class="company-head"><div><h3>${escape(career.company)}</h3><p class="company-role">${escape(career.role)}</p></div><p class="company-period">${escape(career.period)}</p></header><ul class="company-work" role="list">${(career.contributions || []).map(item => contribution(item, copy, language)).join('')}</ul>${career.projects.map(project => `<section class="career-project"><header class="career-project-head"><h4>${escape(label(project.name))}</h4><p>${escape(project.desc)}</p>${stack(project.stack)}</header><ul class="contribution-list" role="list">${project.contributions.map(item => contribution(item, copy, language)).join('')}</ul></section>`).join('')}</article>`).join('');
+    const careers = tr.careers.map(career => `<article class="company"><header class="company-head"><div><h3>${escape(career.company)}</h3><p class="company-role">${escape(career.role)}</p></div><p class="company-period">${escape(career.period)}</p></header>${career.contributions?.length ? `<ul class="company-work" role="list">${career.contributions.map(item => contribution(item, copy)).join('')}</ul>` : ''}${career.projects.map(project => `<section class="career-project"><header class="career-project-head"><h4>${escape(label(project.name))}</h4><p>${escape(project.desc)}</p>${stack(project.stack)}</header><ul class="contribution-list" role="list">${project.contributions.map(item => contribution(item, copy)).join('')}</ul></section>`).join('')}</article>`).join('');
     const projects = tr.projects.map(project => {
       const media = project.id === 'p4'
         ? `<div class="screen-reel" data-screen-reel>${picture('shot-p4-1', copy.shotLabels.p4[0], 'screen-first')}${picture('shot-p4-2', copy.shotLabels.p4[1], 'screen-second')}</div>`

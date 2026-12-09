@@ -458,19 +458,11 @@ const I18N = {
               { date: '2025.05', title: 'SSO 인증 구현', desc: [
                 'OAuth 2.0 표준 흐름을 기반으로 서비스 간 인증 유지 구조를 설계했습니다.',
                 '기존 NextAuth 기반 로그인을 확장해 redirect URI와 authorization code를 전달하고, 다른 서비스에서 JWT를 발급받을 수 있도록 구성했습니다.'
-              ] }
+              ] },
+              { title: '모바일 앱 웹뷰 개발', desc: 'SafetyOne의 네이티브 앱 웹뷰를 개발했습니다.' },
+              { title: 'UX/DX 및 웹 접근성 개선', desc: 'SafetyOne의 사용자·개발자 경험과 웹 접근성을 개선했습니다.' }
             ]
           }
-        ],
-        contributions: [
-          { title: '고객사 AX PoC · 자연어 SQL 변환과 RAG', featured: true, summary: '비개발자를 위한 데이터 조회 · 로컬 LLM과 데이터·문서 기반 RAG', desc: [
-            '자연어를 SQL로 변환해 비개발자의 고객사 내부 데이터 조회를 돕는 서비스의 PoC 개발에 참여했습니다.',
-            '고객사 데이터의 외부 유출을 방지하기 위해 오픈웨이트 모델을 로컬에서 서빙하는 방식으로 구성된 PoC입니다.',
-            'Jira에서 PostgreSQL로 옮긴 데이터와 PDF 등 문서를 함께 벡터화해 RAG를 구성했습니다.',
-            '개인적으로 학습해 온 로컬 LLM 분야의 정보를 팀원들과 공유했습니다.'
-          ] },
-          { title: '모바일 앱 웹뷰 개발', desc: 'SafetyOne의 네이티브 앱 웹뷰를 개발했습니다.' },
-          { title: 'UX/DX 및 웹 접근성 개선', desc: 'SafetyOne의 사용자·개발자 경험과 웹 접근성을 개선했습니다.' }
         ]
       }
     ],
@@ -708,19 +700,11 @@ const I18N = {
               { date: '2025.05', title: 'SSO authentication', desc: [
                 'Designed cross-service authentication based on the OAuth 2.0 standard flow.',
                 'Extended the existing NextAuth login to pass the redirect URI and authorization code, enabling other services to obtain JWTs.'
-              ] }
+              ] },
+              { title: 'Mobile app WebView development', desc: 'Developed the native app WebView for SafetyOne.' },
+              { title: 'UX/DX and web accessibility improvements', desc: 'Improved user and developer experience and web accessibility for SafetyOne.' }
             ]
           }
-        ],
-        contributions: [
-          { title: 'Client AX PoC · natural language to SQL and RAG', featured: true, summary: 'Data access for non-developers · local LLM and RAG over data and documents', desc: [
-            'Contributed to a proof of concept that converts natural language to SQL so non-developers can query the client’s internal data.',
-            'The proof of concept served open-weight models locally to prevent client data from leaving their environment.',
-            'Built a RAG system by vectorizing both data migrated from Jira to PostgreSQL and documents such as PDFs.',
-            'Shared information with teammates from independent study of local LLMs.'
-          ] },
-          { title: 'Mobile app WebView development', desc: 'Developed the native app WebView for SafetyOne.' },
-          { title: 'UX/DX and web accessibility improvements', desc: 'Improved user and developer experience and web accessibility for SafetyOne.' }
         ]
       }
     ],
@@ -958,19 +942,11 @@ const I18N = {
               { date: '2025.05', title: 'SSO認証の実装', desc: [
                 'OAuth 2.0の標準フローに基づき、サービス間で認証を維持する構造を設計しました。',
                 '既存のNextAuthログインを拡張してredirect URIとauthorization codeを渡し、他のサービスでJWTを取得できるようにしました。'
-              ] }
+              ] },
+              { title: 'モバイルアプリのWebView開発', desc: 'SafetyOneのネイティブアプリWebViewを開発しました。' },
+              { title: 'UX/DX・Webアクセシビリティの改善', desc: 'SafetyOneのユーザー・開発者体験とWebアクセシビリティを改善しました。' }
             ]
           }
-        ],
-        contributions: [
-          { title: '顧客向けAX PoC · 自然言語SQL変換とRAG', featured: true, summary: '非開発者向けデータ検索 · ローカルLLMとデータ・文書によるRAG', desc: [
-            '自然言語をSQLに変換し、非開発者による顧客社内データの検索を支援するサービスのPoC開発に参加しました。',
-            '顧客データの外部流出を防ぐため、オープンウェイトモデルをローカルで提供する構成のPoCです。',
-            'JiraからPostgreSQLに移行したデータとPDFなどの文書を併せてベクトル化し、RAGを構築しました。',
-            '個人的に学んできたローカルLLM分野の情報をチームメンバーに共有しました。'
-          ] },
-          { title: 'モバイルアプリのWebView開発', desc: 'SafetyOneのネイティブアプリWebViewを開発しました。' },
-          { title: 'UX/DX・Webアクセシビリティの改善', desc: 'SafetyOneのユーザー・開発者体験とWebアクセシビリティを改善しました。' }
         ]
       }
     ],
