@@ -11,11 +11,11 @@
 - 서체: `css/line-seed.css`
 - 운영 팔레트: `css/theme-wave.css`
 
-비교안도 같은 생산용 엔진을 사용합니다. 홈이나 상세를 시안별로 별도 구현하지 않습니다. 한국어 정적 본문은 `node scripts/sync-home.mjs`로 운영·아홉 정식 비교안에 동기화하고 `--check`로 누락을 확인합니다. Node.js는 선택적인 작성 도구에만 필요하며 운영은 빌드 없는 정적 파일입니다. 스냅샷의 자산·상세 링크는 페이지별 상대 경로, 섹션 링크는 같은 문서 기준으로 유지합니다.
+운영 홈의 한국어 정적 본문과 자산 버전은 `node scripts/sync-home.mjs`로 갱신하고 `--check`로 확인합니다. 사이트는 별도 빌드 없이 제공됩니다.
 
 ## 색상과 서체
 
-색상은 `--paper`, `--surface`, `--ink`, `--body`, `--muted`, `--line`, `--accent`, `--accent-strong`, `--accent-soft`, `--on-accent`, `--night`, `--on-night`를 `light-dark()`로 정의해 라이트·다크 테마(OS 기본 설정 및 헤더 토글 `jw-theme`, 인쇄 시 라이트 고정)를 모두 지원합니다. Wave는 백색/딥 네이비와 코발트, Pulse는 웜 화이트/웜 차콜과 코랄, Focus는 쿨 화이트/딥 슬레이트와 블루입니다.
+색상은 `--paper`, `--surface`, `--ink`, `--body`, `--muted`, `--line`, `--accent`, `--accent-strong`, `--accent-soft`, `--on-accent`, `--night`, `--on-night`를 `light-dark()`로 정의해 라이트·다크 테마(OS 기본 설정 및 헤더 토글 `jw-theme`, 인쇄 시 라이트 고정)를 모두 지원합니다. Wave는 백색·짙은 남색 바탕에 코발트색을 사용합니다.
 
 한국어·영어는 LINE Seed KR, 일본어는 Noto Sans JP입니다. 일본어 스타일시트는 해당 언어를 선택·복원할 때만 요청하고, 일본어 문장은 일반적인 일본어 줄바꿈을 사용합니다. 본문은 16px 기준이며 긴 설명은 충분한 행간과 적절한 줄 길이를 확보합니다. 읽어야 하는 성과를 작은 회색 보조 문구로 낮추지 않습니다. 강조색 배경의 작은 보조 글자는 기존 `--body` 토큰으로 대비를 확보합니다.
 
@@ -56,4 +56,4 @@
 
 ## 보존 자료
 
-`mockups/flow.html`, `flow.css`, `flow.js`, `flow-field.js`, `typeflow.html`, `aperture.html`은 사용자 요청으로 보존한 원본입니다. 운영 디자인 수정 때문에 이 파일들을 재작성하지 않습니다.
+[디자인 보존 자료](mockups/directions.html)에서 Flow, Typeflow, Aperture 원본을 열 수 있습니다. 세 원본은 정적 홈 생성 대상에서 제외합니다.

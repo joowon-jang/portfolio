@@ -4,7 +4,6 @@
   const clamp = value => Math.min(1, Math.max(0, value));
   const smooth = value => value * value * (3 - 2 * value);
   window.setupMainMotion = root => {
-    document.documentElement.classList.add('has-js');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const printMedia = window.matchMedia('print');
     const reels = Array.from(root.querySelectorAll('[data-screen-reel]'), element => ({ element, progress: undefined, still: undefined }));

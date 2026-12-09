@@ -172,7 +172,7 @@
     root.dataset.renderedLang = language;
     document.documentElement.lang = language;
     const title = UI_COPY[language].pageTitle;
-    document.title = project ? `${project.name} · ${title}` : `${document.body.dataset.designName ? `${document.body.dataset.designName} · ` : ''}${title}`;
+    document.title = project ? `${project.name} · ${title}` : title;
     renderedRoute = project?.id || 'home';
     renderedLanguage = language;
     if (!project) attachHome();

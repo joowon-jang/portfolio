@@ -98,7 +98,7 @@
         : `<a href="${assetURL(source)}" target="_blank" rel="noopener noreferrer">${escapeHTML(text.original)} <span aria-hidden="true">↗</span></a>`;
       return `<figure class="detail-shot">${media}<figcaption><span>${escapeHTML(caption)}</span>${originalLink}</figcaption></figure>`;
     }).join('');
-    const screenshotsSection = project.hideScreenshots || project.hideScreenshot || !screenshots ? '' : section('screenshots', tr.dShots, `<div class="detail-shots${project.screenshotLayout === 'wide' ? ' detail-shots-wide' : ''}">${screenshots}</div>`, 'detail-screenshots-section', project.screenshotsMeta || copy.screenshotsReady);
+    const screenshotsSection = screenshots ? section('screenshots', tr.dShots, `<div class="detail-shots">${screenshots}</div>`, 'detail-screenshots-section', project.screenshotsMeta || copy.screenshotsReady) : '';
     const features = `<ul class="detail-features" role="list">${project.features.map((feature) => `<li><h3>${escapeHTML(feature.name)}</h3><p>${escapeHTML(feature.desc)}</p></li>`).join('')}</ul>`;
     const roles = project.roles?.length ? `<ol class="detail-roles${project.rolesLayout === 'grid' ? ' detail-roles-grid' : ''}">${project.roles.map((role) => typeof role === 'string'
       ? `<li><p>${escapeHTML(role)}</p></li>`

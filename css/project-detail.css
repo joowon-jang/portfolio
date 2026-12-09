@@ -406,11 +406,6 @@
   align-items: start;
 }
 
-.project-detail .detail-shots-wide {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
-}
-
 .project-detail .detail-shot-link {
   display: block;
 }
