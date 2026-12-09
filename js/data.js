@@ -2,12 +2,12 @@
 
 // 실제 프로필·프로젝트 미디어 경로입니다. 홈 이미지는 IMAGE_DIMENSIONS도 함께 갱신합니다.
 const IMAGES = {
-  'shot-p4-1': 'assets/projects/aiolm/web-overview.png',
-  'shot-p4-2': 'assets/projects/aiolm/app-benchmark.png',
-  'shot-p4-3': 'assets/projects/aiolm/web-benchmark.png',
-  'shot-p4-4': 'assets/projects/aiolm/app-model-settings.png',
-  'shot-p4-5': 'assets/projects/aiolm/app-discover.png',
-  'shot-p4-6': 'assets/projects/aiolm/app-chat.png',
+  'shot-p4-1': 'assets/projects/aiolm/v0.7.0/web-overview.png',
+  'shot-p4-2': 'assets/projects/aiolm/v0.7.0/app-dashboard.png',
+  'shot-p4-3': 'assets/projects/aiolm/v0.7.0/web-benchmark.png',
+  'shot-p4-4': 'assets/projects/aiolm/v0.7.0/app-model-settings.png',
+  'shot-p4-5': 'assets/projects/aiolm/v0.7.0/app-discover.png',
+  'shot-p4-6': 'assets/projects/aiolm/v0.7.0/app-chat.png',
   photo: 'assets/profile.jpg',
   'thumb-p1': 'assets/projects/facereview/watch.png',
   'shot-p1-1': 'assets/projects/facereview/watch.png',
@@ -21,21 +21,18 @@ const IMAGES = {
 };
 
 const IMAGES_DARK = {
-  'shot-p4-1': 'assets/projects/aiolm/web-overview-dark.png',
-  'shot-p4-2': 'assets/projects/aiolm/app-benchmark-dark.png',
-  'shot-p4-3': 'assets/projects/aiolm/web-benchmark-dark.png',
-  'shot-p4-4': 'assets/projects/aiolm/app-model-settings-dark.png',
-  'shot-p4-5': 'assets/projects/aiolm/app-discover-dark.png',
-  'shot-p4-6': 'assets/projects/aiolm/app-chat-dark.png'
+  'shot-p4-1': 'assets/projects/aiolm/v0.7.0/web-overview-dark.png',
+  'shot-p4-2': 'assets/projects/aiolm/v0.7.0/app-dashboard-dark.png',
+  'shot-p4-3': 'assets/projects/aiolm/v0.7.0/web-benchmark-dark.png'
 };
 
 const IMAGE_DIMENSIONS = {
   'shot-p4-1': [1440, 1000],
-  'shot-p4-2': [2560, 1383],
+  'shot-p4-2': [2560, 1782],
   'shot-p4-3': [1440, 1000],
-  'shot-p4-4': [2560, 1383],
-  'shot-p4-5': [2560, 1383],
-  'shot-p4-6': [2560, 1383],
+  'shot-p4-4': [2560, 1782],
+  'shot-p4-5': [2560, 1782],
+  'shot-p4-6': [2560, 1782],
   photo: [660, 880],
   'thumb-p1': [1400, 1081],
   'shot-p1-1': [1400, 1081],
@@ -56,6 +53,7 @@ const VIDEO_POSTERS = {
 const LINKS = {
   p4: [
     { key: 'live', url: 'https://aiolm.vercel.app' },
+    { key: 'release', url: 'https://github.com/aiolm/AioLM/releases/tag/v0.7.0' },
     { key: 'desktop', url: 'https://github.com/aiolm/AioLM' },
     { key: 'web', url: 'https://github.com/aiolm/AioLm-Web' }
   ],
@@ -74,9 +72,9 @@ const LINKS = {
 };
 
 const LINK_LABELS = {
-  ko: { live: '배포 사이트', repo: '프론트엔드 저장소', backend: '백엔드 저장소', code: '프로젝트 저장소', desktop: '데스크톱 앱 저장소', web: '웹사이트 저장소' },
-  en: { live: 'Live Site', repo: 'Frontend Repo', backend: 'Backend Repo', code: 'Project Repo', desktop: 'Desktop App Repo', web: 'Website Repo' },
-  ja: { live: '公開サイト', repo: 'フロントエンドリポジトリ', backend: 'バックエンドリポジトリ', code: 'プロジェクトリポジトリ', desktop: 'デスクトップアプリのリポジトリ', web: 'Webサイトのリポジトリ' }
+  ko: { live: '배포 사이트', release: '0.7.0 다운로드', repo: '프론트엔드 저장소', backend: '백엔드 저장소', code: '프로젝트 저장소', desktop: '데스크톱 앱 저장소', web: '웹사이트 저장소' },
+  en: { live: 'Live Site', release: 'Download 0.7.0', repo: 'Frontend Repo', backend: 'Backend Repo', code: 'Project Repo', desktop: 'Desktop App Repo', web: 'Website Repo' },
+  ja: { live: '公開サイト', release: '0.7.0をダウンロード', repo: 'フロントエンドリポジトリ', backend: 'バックエンドリポジトリ', code: 'プロジェクトリポジトリ', desktop: 'デスクトップアプリのリポジトリ', web: 'Webサイトのリポジトリ' }
 };
 
 const BLOG_POSTS = [
@@ -89,13 +87,13 @@ const BLOG_POSTS = [
 const AIOLM = {
   ko: {
     id: 'p4', name: 'AioLM', period: '2026.08 ~ 진행 중', team: '개인 프로젝트 · 1명',
-    desc: 'ChatGPT 같은 AI를 외부 서버가 아닌 내 컴퓨터에서 직접 실행해 대화하고, 기기별 응답 속도를 측정해 웹에서 비교할 수 있는 데스크톱 앱·웹 서비스(v0.5.2)입니다.',
+    desc: '내 컴퓨터에서 AI 모델을 실행해 대화하고, 모델별 처리량을 확인하며, 조건별 성능 측정 결과를 웹에서 비교하는 데스크톱 앱과 웹 서비스(v0.7.0)입니다.',
     role: ['기획 · 디자인 · 데스크톱 앱(React·Tauri·Rust) · 웹 풀스택(Next.js·PostgreSQL) · 배포'],
     compactInfo: true,
     screenshotsFirst: true,
     rolesLayout: 'grid',
     troublesCollapsible: true,
-    screenshotsMeta: 'v0.5.2 기준 · 공개 웹사이트 2종 + 실제 Windows 앱 화면 4종 · 라이트/다크 테마 연동',
+    screenshotsMeta: 'v0.7.0 기준 · 공개 웹 2종과 Windows 앱 화면 4종',
     list: {
       contributionLabel: '개발 범위',
       contribution: [
@@ -103,9 +101,9 @@ const AIOLM = {
         '4개 언어 안내 및 기기별 AI 속도 비교 웹 서비스'
       ],
       implementation: [
-        '여러 AI 실행 프로그램 통합 · 실행 전 메모리 미리 계산',
-        '공정한 조건의 AI 속도 테스트(벤치마크) · 웹에서 최대 3건 비교',
-        '내 문서 기반 AI 대화 · 외부 앱에서 불러 쓰는 로컬 서버'
+        '여러 추론 엔진과 모델 동시 실행 · 앱 시작 시 모델 자동 로드',
+        '모델별 실시간 처리량과 하드웨어 상태 · 웹에서 측정 결과 최대 3건 비교',
+        '파일 첨부와 긴 대화 압축 · 다른 앱에 연결하는 로컬 API 서버'
       ]
     },
     atAGlanceTitle: '한눈에 보기',
@@ -113,46 +111,46 @@ const AIOLM = {
       { label: '어떤 프로젝트인가요?', body: '내 컴퓨터에서 AI를 직접 실행하고 속도를 측정하는 데스크톱 앱과, 기기·설정별 실측 속도를 검색·비교하는 웹사이트를 하나로 연결한 개인 프로젝트입니다.' },
       { label: '왜 만들었나요?', body: '여러 컴퓨터와 그래픽카드로 AI를 직접 공부하던 중, 내 PC에서 AI가 얼마나 빠를지·어떤 설정이 맞을지 정보가 부족해 고민하는 동료와 커뮤니티 사람들을 돕기 위해 만들었습니다.' },
       { label: '지금 배포된 결과물', body: [
-        'Windows·macOS·Linux용 설치 앱 v0.5.2 공개 배포 (위변조 검증값 제공)',
+        'Windows·macOS·Linux용 설치 앱 v0.7.0 공개 배포 · SHA-256 체크섬 제공',
         '4개 언어 안내 및 회원가입 없는 성능 비교 웹(aiolm.vercel.app) 운영'
       ] }
     ],
     overviewTitle: '어떻게 동작하나요?',
     productSummary: [
-      '데스크톱 앱 (v0.5.2): AI 실행 엔진 자체를 새로 만든 것이 아니라, 이미 널리 쓰이는 여러 AI 실행 프로그램(llama.cpp·vLLM·MLX 등)을 하나의 화면에서 다룰 수 있게 묶어 주는 통합 앱입니다. 복잡한 명령어 없이 모델을 내려받아 실행하고, 내 문서와 대화하거나 속도를 측정할 수 있습니다.',
-      '성능 비교 웹 (aiolm.vercel.app): 앱에서 공정한 조건으로 측정한 응답 속도를 회원가입 없이 공유하고, 다른 사람의 컴퓨터 사양·설정과 최대 3개까지 나란히 비교할 수 있습니다. 웹에서 본 설정을 내 앱으로 바로 불러와 그대로 써 볼 수도 있습니다.'
+      '데스크톱 앱은 llama.cpp·vLLM·MLX와 호환되는 외부 추론 엔진을 한 화면에서 관리합니다. 여러 모델을 동시에 실행하고, 대시보드에서 모델별 처리량과 하드웨어 상태를 확인합니다.',
+      '성능 비교 웹에서는 앱에서 측정한 응답 속도를 회원가입 없이 공유할 수 있습니다. 하드웨어와 측정 조건으로 결과를 찾아 최대 3건을 비교하고, 호환되는 실행 설정을 앱에 가져옵니다.'
     ],
     flow: [
       { name: '내 PC에서 AI 실행·대화하기', steps: [
         '원하는 AI 모델 검색 및 내 기기에 맞는 용량 파일 다운로드',
         '실행 전 그래픽카드·메모리 예상 사용량 확인 후 설정',
-        '내장 또는 내 PC의 AI 실행 프로그램을 버튼으로 실행',
-        { branch: ['내 문서·이미지를 첨부해 AI와 대화', '다른 앱·코딩 도구에서 불러 쓰는 로컬 서버 연결'] }
+        '추론 엔진과 모델을 골라 실행하고 필요하면 시작 시 자동 로드 설정',
+        { branch: ['/ 명령과 @ 파일 첨부로 대화하고 긴 대화 압축', '다른 앱·코딩 도구에서 불러 쓰는 로컬 서버 연결'] }
       ] },
       { name: 'AI 속도 측정(벤치마크)부터 웹 비교까지', steps: [
-        '매번 새 질문으로 공정하게 응답 속도·메모리 측정',
-        '첫 반응 시간·답변 생성 속도 등 8가지 지표 기록 · 엑셀 저장',
+        '새 입력으로 같은 측정 규칙을 적용해 응답 속도 측정',
+        '첫 응답 시간·요청별 및 전체 생성 속도 등 최대 9가지 지표 기록 · 엑셀·CSV 저장',
         '회원가입 없이 봇 방지 확인 후 웹에 공유·관리',
         '같은 조건의 다른 기기와 최대 3건 비교 · 설정 바로 가져오기'
       ] }
     ],
     featuresTitle: '핵심 기능',
     features: [
-      { name: '여러 AI 실행 프로그램 통합 관리', desc: 'AI 모델마다 다른 실행 프로그램(llama.cpp·vLLM·MLX 등)을 따로 설치해 명령어로 다루는 번거로움을 없앴습니다. 내 PC에 이미 설치된 외부 AI 프로그램도 3단계로 자동 찾아 연결합니다.' },
+      { name: '추론 엔진과 모델 세션 통합 관리', desc: 'llama.cpp·vLLM·MLX와 호환 외부 엔진을 한 화면에서 다룹니다. 여러 모델을 동시에 로드하고 시작 시 자동 로드할 구성을 지정하며, 대시보드에서 모델별 처리량을 확인합니다.' },
       { name: '실행 전 메모리(VRAM·RAM) 미리 계산', desc: 'AI는 파일 크기보다 더 많은 메모리를 써서 실행 도중 꺼지기 쉽습니다. 모델을 켜기 전에 그래픽카드와 일반 메모리 사용량을 미리 계산해 내 기기에서 돌아갈지 바로 확인합니다.' },
       { name: 'AI 모델 검색과 안전한 다운로드', desc: '공개 모델 저장소(Hugging Face)에서 인기 AI를 검색해 내 컴퓨터 사양에 맞는 용량 버전을 내려받습니다. 대용량 파일의 일시중지·이어받기, 무결성 검증(SHA-256), 바뀐 파일만 받는 업데이트를 지원합니다.' },
-      { name: '내 문서 기반 AI 대화 · 로컬 API 서버', desc: '외부 유출 걱정 없이 내 폴더의 문서나 이미지·음성을 첨부해 대화하며 응답 속도를 바로 확인합니다. 별도 로컬 서버를 켜면 다른 앱이나 코딩 도구에서도 ChatGPT처럼 호출할 수 있습니다.' },
-      { name: '공정한 조건의 AI 속도 테스트(벤치마크)', desc: '이전 질문의 기억(캐시) 때문에 속도가 부풀려지지 않도록 매번 새 질문으로 테스트합니다. 첫 반응 시간, 질문 이해 속도, 답변 생성 속도, 메모리 사용량 등 8가지 지표를 기록하고 엑셀·CSV로 저장합니다.' },
+      { name: '파일을 활용하는 로컬 대화 · 로컬 API 서버', desc: '입력란에서 /로 명령을 열고 @로 파일을 찾아 첨부합니다. 긴 대화는 압축하거나 마크다운으로 복사할 수 있고, 로컬 API 서버를 켜면 다른 개발 도구에서 로드된 모델을 호출할 수 있습니다.' },
+      { name: '표준 조건으로 측정하는 AI 성능', desc: '새 입력과 최대 128토큰의 출력 조건으로 첫 응답 시간, 입력 처리 속도, 요청별·전체 생성 속도, 메모리 등 최대 9가지 지표를 기록합니다. 엔진이 제공하지 않는 수치는 비워 두고 결과를 엑셀·CSV로 저장합니다.' },
       { name: '4개 언어 안내 웹과 기기별 비교·설정 재현', desc: '한국어·영어·일본어·중국어 가이드를 제공하고, 웹에서 모델·그래픽카드·측정 조건별로 결과를 검색합니다. 같은 조건의 결과 3건을 나란히 비교하고, 마음에 드는 실행 설정은 내 앱으로 바로 불러옵니다.' }
     ],
     rolesTitle: '직접 구현한 영역',
     roles: [
       { title: '데스크톱 앱 화면 · 디자인 (React 19 · TypeScript)', points: [
-        '채팅·모델 찾기·설정·성능 테스트·로컬 서버까지 전체 화면과 라이트/다크 테마 설계',
-        '상단 다운로드·로딩 상태 팝오버, 반응형 레이아웃 및 4개 언어 지원 구현'
+        '대시보드·채팅·모델 관리·성능 측정 화면과 밝은색·어두운색 테마 설계',
+        '모델별 처리량 표, 채팅 명령 목록, 다운로드·모델 로드 상태 및 4개 언어 지원 구현'
       ] },
       { title: '시스템 제어 · 로컬 서버 (Tauri 2 · Rust)', points: [
-        'AI 실행 프로그램 시작·중지, 외부 프로그램 자동 탐색 및 실행 전 OS 확인 팝업 구현',
+        '여러 모델 세션의 시작·중지 및 시작 시 자동 로드, 외부 엔진 자동 탐색과 실행 승인 구현',
         '모델 파일 사전 분석 기반 메모리 계산기, OpenAI·Anthropic 호환 로컬 API 서버 및 CLI 개발'
       ] },
       { title: '성능 비교 웹 · DB (Next.js 15 · PostgreSQL)', points: [
@@ -197,13 +195,13 @@ const AIOLM = {
   },
   en: {
     id: 'p4', name: 'AioLM', period: '2026.08 – Present', team: 'Solo project · 1 person',
-    desc: 'A desktop app and website (v0.5.2) that lets anyone run ChatGPT-style AI directly on their own computer, chat with local documents, measure response speed, and compare results across real setups online.',
+    desc: 'A desktop app and website (v0.7.0) for running and chatting with local AI models, monitoring model throughput, and comparing benchmarks across setups online.',
     role: ['Product planning · design · desktop app (React·Tauri·Rust) · full-stack web (Next.js·PostgreSQL) · release'],
     compactInfo: true,
     screenshotsFirst: true,
     rolesLayout: 'grid',
     troublesCollapsible: true,
-    screenshotsMeta: 'v0.5.2 · 2 live website screens + 4 real Windows app screens · matches Light & Dark theme',
+    screenshotsMeta: 'v0.7.0 · 2 live website screens and 4 Windows app screens',
     list: {
       contributionLabel: 'Development scope',
       contribution: [
@@ -211,9 +209,9 @@ const AIOLM = {
         'Built the 4-language product guide site and public AI speed comparison explorer'
       ],
       implementation: [
-        'Unified multiple AI runners · pre-load GPU/RAM memory estimator',
-        'Fair-condition AI speed test (benchmark) · side-by-side comparison of up to 3 setups',
-        'Private document-backed AI chat · local API server for other apps'
+        'Multiple inference engines and concurrent model sessions · load a model on startup',
+        'Live per-model throughput and hardware telemetry · compare up to 3 benchmark results online',
+        'Chat attachments and conversation compaction · local API server for other apps'
       ]
     },
     atAGlanceTitle: 'At a glance',
@@ -221,46 +219,46 @@ const AIOLM = {
       { label: 'What is it?', body: 'A solo project pairing a desktop app that runs AI models locally on your own computer and benchmarks their speed with a website to search and compare real measurements across hardware and settings.' },
       { label: 'Why did I build it?', body: 'While buying several PCs and GPUs to study how AI runs locally, I saw teammates and community members struggling to guess how fast AI would run on their setup—so I built AioLM to share real measured benchmarks.' },
       { label: 'Shipped & running', body: [
-        'Public v0.5.2 desktop installers for Windows, macOS, and Linux with SHA-256 verification',
+        'Public v0.7.0 desktop installers for Windows, macOS, and Linux with SHA-256 checksums',
         '4-language guides and account-free public benchmark explorer live at aiolm.vercel.app'
       ] }
     ],
     overviewTitle: 'How does it work?',
     productSummary: [
-      'Desktop app (v0.5.2): Instead of building a brand-new AI runner from scratch, AioLM wraps existing popular AI runners (llama.cpp, vLLM, MLX, and other local tools) in one clean app. Users can download an AI model, check memory needs, chat with local documents, or run a speed test without fighting terminal commands.',
-      'Speed comparison website (aiolm.vercel.app): Results measured under fair rules in the desktop app can be published without an account, filtered by model, runner, graphics card, or test size, and compared up to three at once—or imported straight back into the app to reproduce the exact setup.'
+      'The desktop app manages llama.cpp, vLLM, MLX, and compatible external engines in one workspace. Run multiple models at once and use the Dashboard to see per-model throughput and hardware telemetry.',
+      'On the website, publish app benchmarks without an account, filter by hardware and measurement conditions, and compare up to three results. Import compatible launch settings into the desktop app.'
     ],
     flow: [
       { name: 'Run & use AI on your own computer', steps: [
         'Search public AI models and download a file size that fits your PC',
         'Check estimated GPU and system memory before starting',
-        'Launch built-in or already-installed local AI runners with one click',
-        { branch: ['Chat privately with attached documents & images', 'Expose a local server for other apps and coding tools'] }
+        'Choose an engine and model to launch, then configure a model to load at startup if needed',
+        { branch: ['Use / commands and @ file attachments, or compact a long conversation', 'Expose a local server for other apps and coding tools'] }
       ] },
       { name: 'Measure speed & compare online', steps: [
-        'Test response speed with fresh prompts so results aren’t inflated by cache',
-        'Record 8 speed & memory metrics and export to Excel or CSV',
+        'Measure response speed under a common method with fresh inputs',
+        'Record up to 9 metrics including time to first output and per-request or combined decode speed, then export to Excel or CSV',
         'Share without an account after bot check · manage via recovery file or app',
         'Compare up to 3 results under matching rules · import setup into your app'
       ] }
     ],
     featuresTitle: 'Core features',
     features: [
-      { name: 'One interface for multiple AI runners', desc: 'Eliminates juggling separate installers and terminal flags across AI runners (llama.cpp, vLLM, MLX, etc.). It can also auto-detect compatible AI tools already installed on your PC in 3 guided steps.' },
+      { name: 'One interface for engines and model sessions', desc: 'Manage llama.cpp, vLLM, MLX, and compatible external engines in one workspace. Load multiple models side by side, configure a startup model, and check per-model throughput on the Dashboard.' },
       { name: 'Pre-load GPU & memory check', desc: 'AI models use extra memory for conversation length and workspace buffers beyond file size. AioLM calculates expected GPU memory (VRAM) and RAM before launch so users see whether a model fits.' },
       { name: 'Safe model search & downloads', desc: 'Searches Hugging Face for popular models and lets users pick the exact size/precision file for their machine—complete with pause/resume, SHA-256 integrity checks, and incremental file updates.' },
-      { name: 'Private document chat & local server', desc: 'Chat locally without sending files to external servers while watching live response-speed metrics, attach project folders, images, or audio, or turn on the local API server to plug into other tools.' },
-      { name: 'Fair AI speed test (Benchmark)', desc: 'Sends a fresh prompt every time (no warmup or cached shortcuts) across chosen prompt lengths and parallel requests, recording 8 metrics from first-token wait time to memory usage with Excel/CSV export.' },
+      { name: 'Local chat with files and a local API', desc: 'Use / commands and @ to find and attach files. Compact long conversations or copy them as Markdown, and enable the local API server to use loaded models from other tools.' },
+      { name: 'Standardized performance measurement', desc: 'Uses fresh prompts and caps output at 128 tokens. Records up to nine metrics, including first-output time, prompt processing, per-request and combined decode speed, and memory. Unavailable values stay blank, and results export to Excel or CSV.' },
       { name: '4-language site & setup replay', desc: 'Offers guides in Korean, English, Japanese, and Chinese alongside a search-first benchmark explorer. Filter by model, runner, or GPU, compare up to 3 matching runs, and import any setup into your desktop app.' }
     ],
     rolesTitle: 'What I built',
     roles: [
       { title: 'Desktop UI & design system (React 19 · TypeScript)', points: [
-        'Designed and built Chat, Model Discover, Settings, Benchmark, Local Server, and light/dark themes',
-        'Built unified header download/loading popovers, responsive maximized layouts, and 4-language i18n'
+        'Designed and built Dashboard, Chat, Model Management, and Benchmark screens and light/dark themes',
+        'Built the per-model throughput table, chat commands, download and model loading states, and 4-language support'
       ] },
       { title: 'Native control & local API (Tauri 2 · Rust)', points: [
-        'Managed AI runner lifecycles, auto-detected local tools, and enforced OS approval prompts before running external programs',
+        'Managed concurrent model lifecycles and startup loading, discovered external engines, and added OS approval prompts',
         'Built the GGUF pre-load memory estimator, OpenAI/Anthropic-compatible local server, and headless CLI'
       ] },
       { title: 'Benchmark explorer & database (Next.js 15 · PostgreSQL)', points: [
@@ -305,13 +303,13 @@ const AIOLM = {
   },
   ja: {
     id: 'p4', name: 'AioLM', period: '2026.08 ～ 継続開発中', team: '個人開発 · 1人',
-    desc: 'ChatGPTのようなAIを外部サーバーではなく自分のパソコン上で直接動かして対話し、PCごとの応答速度を測ってWeb上で比較できるデスクトップアプリ・Webサービス（v0.5.2）です。',
+    desc: '手元のPCでAIモデルを動かして対話し、モデルごとのスループットを確認して、条件別の測定結果をWebで比較するデスクトップアプリとWebサービス（v0.7.0）です。',
     role: ['企画・デザイン・デスクトップアプリ（React・Tauri・Rust）・Webフルスタック（Next.js・PostgreSQL）・公開運用'],
     compactInfo: true,
     screenshotsFirst: true,
     rolesLayout: 'grid',
     troublesCollapsible: true,
-    screenshotsMeta: 'v0.5.2基準 · 公開Web 2種 + Windows実アプリ画面 4種 · ライト/ダークテーマ連動',
+    screenshotsMeta: 'v0.7.0基準 · 公開Web 2画面とWindowsアプリ4画面',
     list: {
       contributionLabel: '開発範囲',
       contribution: [
@@ -319,9 +317,9 @@ const AIOLM = {
         '4言語の利用ガイドとPC・設定別のAI速度比較Webサービス'
       ],
       implementation: [
-        '複数のAI実行ソフトを統合管理 · 起動前の使用メモリー事前計算',
-        '公平な条件でのAI速度テスト（ベンチマーク） · Webで最大3件比較',
-        '手元の文書を使ったAI対話 · 他アプリから呼び出せるローカルサーバー'
+        '複数の推論エンジンとモデルの同時実行 · アプリ起動時の自動読み込み',
+        'モデル別のスループットとハードウェアの状態を表示 · Webで測定結果を最大3件比較',
+        'ファイル添付と長い会話の圧縮 · 他のアプリと連携するローカルAPI'
       ]
     },
     atAGlanceTitle: 'ひと目でわかる概要',
@@ -329,46 +327,46 @@ const AIOLM = {
       { label: 'どんなプロジェクト？', body: '自分のPCでAIを直接動かして速度を測るデスクトップアプリと、PC構成ごとの実測速度を検索・比較できるWebサイトをつないだ個人開発プロジェクトです。' },
       { label: 'なぜ作ったのか？', body: '複数のPCやGPUを自費で試しながらローカルAIを学ぶ中で、「自分のPCでどれくらい速く動くのか」「どの設定が良いのか」が分からず困っている周囲やコミュニティの人を助けるために作りました。' },
       { label: '現在の公開状況', body: [
-        'Windows・macOS・Linux向けアプリ v0.5.2 配布中（改ざん検証ハッシュ付き）',
+        'Windows・macOS・Linux向けアプリ v0.7.0 を公開 · SHA-256チェックサムを提供',
         '4言語ガイドと登録不要の速度比較サイト（aiolm.vercel.app）を運用中'
       ] }
     ],
     overviewTitle: 'どのように動くのか？',
     productSummary: [
-      'デスクトップアプリ（v0.5.2）：AI実行エンジン自体をゼロから作ったのではなく、広く使われている複数のAI実行プログラム（llama.cpp・vLLM・MLXなど）をひとつの画面で扱えるよう統合したアプリです。難しいコマンド操作なしでAIモデルを取得して実行し、手元の文書と対話したり速度を測ったりできます。',
-      '速度比較サイト（aiolm.vercel.app）：アプリで公平なルールのもと計測した応答速度を、会員登録なしでWebに共有できます。モデル名やGPUなどの条件で検索して最大3件を並べて比較でき、気に入った実行設定を自分のアプリへ直接取り込むことも可能です。'
+      'デスクトップアプリは、llama.cpp・vLLM・MLXや互換性のある外部エンジンをひとつの画面で管理します。複数のモデルを同時に実行し、ダッシュボードでモデルごとのスループットとハードウェアの状態を確認できます。',
+      '比較サイトでは、アプリで測定した応答速度を会員登録なしで共有できます。ハードウェアや測定条件で結果を探して最大3件を比較し、互換性のある起動設定をアプリに取り込めます。'
     ],
     flow: [
       { name: '自分のPCでAIを実行・活用する', steps: [
         '公開AIモデルを検索し、PC容量に合うファイルを取得',
         '起動前にGPU・メモリー予測消費量を確認して設定',
-        '内蔵またはPC内のAI実行プログラムをボタンで起動',
-        { branch: ['手元の文書や画像を添えてAIと対話', '他アプリや開発ツールから使うローカルサーバー接続'] }
+        '推論エンジンとモデルを選んで実行し、必要に応じて起動時の自動読み込みを設定',
+        { branch: ['/ コマンドと @ のファイル添付で対話し、長い会話を圧縮', '他アプリや開発ツールから使うローカルサーバー接続'] }
       ] },
       { name: 'AIの速度計測（ベンチマーク）とWeb比較', steps: [
-        '毎回新しい質問で公平に応答速度・メモリーを計測',
-        '初動時間や生成速度など8指標を記録しExcelへ保存',
+        '新しい入力と共通の測定方式で応答速度を計測',
+        '最初の出力までの時間やリクエスト別・合計の生成速度など最大9指標を記録し、Excel・CSVへ出力',
         '登録不要のBot対策認証後に公開・復旧ファイル等で管理',
         '同条件の他環境と最大3件比較・設定をアプリへ取込'
       ] }
     ],
     featuresTitle: '主な機能',
     features: [
-      { name: '複数のAI実行ソフトをひとつに統合', desc: 'モデルごとに異なる実行ソフト（llama.cpp・vLLM・MLXなど）を別々に操作したりコマンドを打ち込んだりする手間をなくしました。PCに入っている外部AIソフトも3ステップで自動接続します。' },
+      { name: '推論エンジンとモデルセッションを一元管理', desc: 'llama.cpp・vLLM・MLXや互換性のある外部エンジンをひとつの画面で管理できます。複数モデルを同時に読み込み、起動時の自動読み込みを設定し、ダッシュボードでモデル別のスループットを確認できます。' },
       { name: '起動前のメモリー（VRAM・RAM）事前計算', desc: 'AIはファイル容量以上にメモリーを消費するため、知識がないと途中で強制終了しがちです。起動前にGPUとメインメモリーの予測使用量を計算し、自分のPCで動くか事前に確認できます。' },
       { name: 'AIモデルの検索と安全な取得', desc: '代表的な公開モデル置き場（Hugging Face）から人気モデルを検索し、PC性能に合う容量版を取得できます。大容量でも一時停止・再開やSHA-256検証、更新分の差分取得に対応しています。' },
-      { name: '手元文書でのAI対話とローカルAPI', desc: '外部へデータを送らずにフォルダ内の資料や画像・音声を参照しながら対話でき、応答速度も即座に表示します。ローカルサーバーをオンにすれば他の開発ツール等からも呼び出せます。' },
-      { name: '公平なAI速度テスト（ベンチマーク）', desc: '過去の記憶（キャッシュ）で速度が水増しされないよう毎回新しい質問で計測します。文字が出始める時間、読解速度、生成速度、メモリー消費など8つの指標を記録しExcelやCSVに出力できます。' },
+      { name: 'ファイルを使うローカル対話とローカルAPI', desc: '/ でコマンドを開き、@ でファイルを探して添付します。長い会話を圧縮したりMarkdown形式でコピーしたりできます。ローカルAPIを有効にすれば、他の開発ツールから読み込み済みのモデルを呼び出せます。' },
+      { name: '共通条件で測るAIの性能', desc: '新しい入力を使い、出力は最大128トークンに制限します。最初の出力までの時間、入力処理と生成の速度、メモリーなど最大9指標を記録し、取得できない値は空欄にしてExcelやCSVへ出力できます。' },
       { name: '4言語ガイドWebと構成比較・設定再現', desc: '日本語・韓国語・英語・中国語のガイドと検索中心のベンチマーク比較画面を提供。同じ計測条件同士で最大3件を並べて比較でき、他人の設定をそのまま自分のアプリに取り込めます。' }
     ],
     rolesTitle: '担当した設計・実装',
     roles: [
       { title: 'デスクトップUI・デザイン（React 19・TypeScript）', points: [
-        'チャット・モデル検索・設定・速度計測・ローカルサーバーまで全画面とライト/ダークテーマを設計',
-        'ヘッダーのダウンロード/読込状態ポップオーバー、レスポンシブ配置、4言語対応を実装'
+        'ダッシュボード・チャット・モデル管理・性能測定の画面とライト・ダークテーマを設計',
+        'モデル別のスループット表、チャットコマンド、ダウンロードと読み込みの状態表示、4言語対応を実装'
       ] },
       { title: 'システム制御・ローカルサーバー（Tauri 2・Rust）', points: [
-        'AI実行プロセスの制御、PC内ツールの自動検出、外部実行前のOS確認ダイアログを実装',
+        '複数モデルの起動・停止と起動時の自動読み込み、外部エンジンの自動検出、実行前のOS承認を実装',
         'モデルファイル事前解析によるメモリー計算機、OpenAI/Anthropic互換ローカルAPI、CLIを開発'
       ] },
       { title: '比較Webサイト・DB（Next.js 15・PostgreSQL）', points: [
@@ -1185,19 +1183,19 @@ const UI_COPY = {
     statusTitle: '기본 정보', statusLabels: { period: '기간', team: '참여 구성', links: '링크', testAccount: '테스트 계정' },
     roleLabel: '역할',
     imageLabels: {
-      p4: 'AioLM v0.5.2 제품 소개·설치 웹과 AI 속도 측정(벤치마크) 데스크톱 앱 화면',
+      p4: 'AioLM v0.7.0 제품 사이트와 모델별 처리량을 보여주는 Windows 앱 대시보드',
       p1: '감정 타임라인과 재생 컨트롤이 표시된 페이스리뷰 실제 시청 화면',
       p2: 'NBA 경기 일정과 팀별 점수가 표시된 토도동 서비스 화면',
       p3: '답장 방식 선택 화면을 모바일과 데스크톱으로 보여주는 해마디 서비스 화면'
     },
     shotLabels: {
       p4: [
-        '제품 소개 및 설치 웹(aiolm.vercel.app/ko, v0.5.2) — 운영체제별 설치 안내와 데스크톱 앱 미리보기',
-        'AI 속도 측정 화면(벤치마크, v0.5.2 앱) — Inkling-2-Mini(4K·16K, 동시 요청 1~4×) 6회 실측 완료 8가지 지표 표',
-        '공개 성능 비교 웹(aiolm.vercel.app/ko/benchmarks, v0.5.2) — 앱에서 공유된 실제 측정 결과와 모델·엔진·GPU 일치 근거, 조건 비교',
-        'AI 모델 설정 화면(v0.5.2 앱) — 실행 프로그램·옵션을 고르며 그래픽카드(VRAM)·메모리(RAM) 예상 사용량을 미리 확인',
-        'AI 모델 찾기 화면(v0.5.2 앱) — 공개 저장소(Hugging Face)에서 모델 파일과 용량별 버전을 확인해 선택 다운로드',
-        '로컬 AI 채팅 화면(v0.5.2 앱) — 내 컴퓨터에서 직접 대화하며 첫 반응 시간(TTFT)·생성 속도(tok/s)를 실시간 확인'
+        'AioLM 0.7.0 제품 사이트 — Windows 앱 대시보드와 운영체제별 설치 안내',
+        'Windows 앱 대시보드 — 하드웨어 사용량 그래프, 로드된 모델 2개와 모델별 입력 처리·답변 생성 속도',
+        '공개 벤치마크 탐색 — Inkling-2-Mini의 공개 측정 결과와 첫 출력 시간·생성 속도, 모델 검색과 상세 조건',
+        '모델 설정 — 런타임·프로필·모델·실행 옵션 선택 단계와 실행 전 예상 메모리',
+        '모델 찾기 — Hugging Face 공개 저장소의 파일 크기·양자화 형식·다운로드 버튼',
+        '로컬 채팅 — 모델 응답과 생성 시간, 대화 압축·복사 등이 표시된 / 명령 메뉴'
       ],
       p1: ['영상 위 감정 타임라인 그래프와 커스텀 재생 컨트롤이 표시된 페이스리뷰 시청 화면', '감정 분포 도넛 차트와 최근 시청 영상별 그래프가 표시된 페이스리뷰 마이페이지'],
       p2: ['날짜별 NBA 경기 일정과 팀별 점수를 조회하는 토도동 화면', '실시간 문자 중계와 경기별 채팅을 함께 제공하는 토도동 경기 화면'],
@@ -1223,19 +1221,19 @@ const UI_COPY = {
     statusTitle: 'PROJECT INFO', statusLabels: { period: 'PERIOD', team: 'PARTICIPATION', links: 'LINKS', testAccount: 'TEST ACCOUNT' },
     roleLabel: 'ROLE',
     imageLabels: {
-      p4: 'AioLM v0.5.2 product website and desktop AI speed benchmark screen',
+      p4: 'AioLM v0.7.0 product website and Windows dashboard with per-model throughput',
       p1: 'Actual Face Review watch screen with the emotion timeline and playback controls',
       p2: 'Tododong screen showing the NBA schedule and team scores',
       p3: 'Haemadi reply-method screen shown on mobile and desktop'
     },
     shotLabels: {
       p4: [
-        'Product & install site (aiolm.vercel.app/ko, v0.5.2) — OS install tabs and desktop app preview',
-        'AI speed test screen (Benchmark, v0.5.2 app) — completed 6-trial 8-metric table for Inkling-2-Mini across 4K/16K prompts and 1–4× concurrency',
-        'Public benchmark explorer (aiolm.vercel.app/ko/benchmarks, v0.5.2) — live published measurement with verified file match, hardware specs, and comparison view',
-        'Model settings screen (v0.5.2 app) — adjust options while checking estimated GPU memory (VRAM) and RAM before launch',
-        'Model discovery screen (v0.5.2 app) — browse Hugging Face repos and inspect file sizes and quantizations to download for your hardware',
-        'Local AI chat screen (v0.5.2 app) — chat privately on your PC while viewing live TTFT, tokens/sec, and tool attachments'
+        'AioLM 0.7.0 product website showing the Windows dashboard and installation instructions by operating system',
+        'Windows dashboard showing hardware usage charts, two loaded models, and their prompt processing and generation speeds',
+        'Public benchmark explorer showing a published Inkling-2-Mini result, first-output time, generation speed, model search and filters',
+        'Model settings showing runtime, profile, model and launch option stages with pre-launch memory estimates',
+        'Model discovery showing file sizes, quantization formats and download buttons for a public Hugging Face repository',
+        'Local chat showing a model response, generation timing and the slash menu for actions such as compaction and copy'
       ],
       p1: ['Face Review watch screen with an emotion timeline over the video and custom playback controls', 'Face Review profile screen with an emotion-distribution donut and graphs for recently watched videos'],
       p2: ['Tododong schedule screen for browsing NBA games and scores by date', 'Tododong game screen combining live text play-by-play with per-game chat'],
@@ -1261,19 +1259,19 @@ const UI_COPY = {
     statusTitle: '基本情報', statusLabels: { period: '期間', team: '参加構成', links: 'リンク', testAccount: 'テストアカウント' },
     roleLabel: '担当',
     imageLabels: {
-      p4: 'AioLM v0.5.2の製品紹介WebとAI速度計測（ベンチマーク）アプリ画面',
+      p4: 'AioLM v0.7.0の製品サイトとモデル別スループットを表示するWindowsアプリのダッシュボード',
       p1: '感情タイムラインと再生コントロールを表示するフェイスレビューの実際の視聴画面',
       p2: 'NBAの日程とチーム別スコアを表示するトドドンのサービス画面',
       p3: '返信方法の選択画面をモバイルとデスクトップで示すヘマディのサービス画面'
     },
     shotLabels: {
       p4: [
-        '製品紹介・導入Web（aiolm.vercel.app/ko、v0.5.2）— OS別導入案内とアプリプレビュー',
-        'AI速度計測画面（ベンチマーク、v0.5.2アプリ）— Inkling-2-Mini（4K・16K、同時1〜4×）6回完了の実測8指標テーブル',
-        '公開ベンチマーク探索Web（aiolm.vercel.app/ko/benchmarks、v0.5.2）— 投稿された実測結果とファイル一致根拠・ハードウェア条件比較',
-        'AIモデル設定画面（v0.5.2アプリ）— オプションを選びながら起動前のGPU・RAM予測消費量を確認',
-        'AIモデル検索画面（v0.5.2アプリ）— Hugging Faceのリポジトリと容量別GGUFファイル一覧を確認して取得',
-        'ローカルAIチャット画面（v0.5.2アプリ）— PC内で直接対話しながらTTFTや生成速度(tok/s)をリアルタイム確認'
+        'AioLM 0.7.0の製品サイト。WindowsのダッシュボードとOS別のインストール案内',
+        'Windowsアプリのダッシュボード。ハードウェア使用量のグラフ、読み込み済みモデル2件とモデル別の入力処理・生成速度',
+        '公開ベンチマーク検索。Inkling-2-Miniの公開測定結果と最初の出力までの時間・生成速度、モデル検索と絞り込み',
+        'モデル設定画面。ランタイム・プロファイル・モデル・起動オプションの選択と起動前のメモリー見積もり',
+        'モデル検索画面。Hugging Face公開リポジトリのファイル容量・量子化形式・ダウンロードボタン',
+        'ローカルチャット。モデルの応答と生成時間、会話の圧縮やコピーを選べるスラッシュコマンド'
       ],
       p1: ['動画上の感情タイムラインとカスタム再生コントロールを表示するフェイスレビューの視聴画面', '感情分布ドーナツと最近見た動画別グラフを表示するフェイスレビューのマイページ'],
       p2: ['日付別にNBAの試合日程とスコアを確認するトドドンの画面', 'リアルタイム文字中継と試合別チャットを同時に提供するトドドンの試合画面'],
